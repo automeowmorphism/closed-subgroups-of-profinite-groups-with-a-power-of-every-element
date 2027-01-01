@@ -1,0 +1,302 @@
+\input{preamble-article}
+\newcommand{\cn}{\trianglelefteq_{\mathrm c}}
+\newcommand{\up}[2]{{}^{#1}\!#2}
+\newcommand{\Fin}{\textup{(F)}}
+\title[Powers of every element in a closed subgroup]{Closed subgroups of profinite groups that contain a power of every element}
+\subjclass[2020]{Primary 20E18; Secondary 20F50, 20F45}
+\keywords{Profinite group, torsion group, periodic compact group, local finiteness}
+\begin{document}
+\begin{abstract}
+Let $G$ be a topologically finitely generated profinite group and $K$ a closed subgroup such that every element of $G$ has a positive power in $K$. We prove that $K$ has finite index in $G$. This answers a question on MathOverflow from 2015, which asked for an example of infinite index, and also asked whether $G$ can be pro-$p$. The proof uses the theorem of Zelmanov and Wilson that torsion profinite groups are locally finite, which is equivalent to the case $K=1$. For pro-$p$ groups only Zelmanov's part is needed. Apart from that theorem, the proof has been formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A group is \emph{locally finite} if each of its finitely generated subgroups is finite. The following theorem is one of the main results on compact groups in which every element has finite order.
+
+\begin{theorem}[Zelmanov, Wilson]\label{zel}
+Every torsion profinite group is locally finite.
+\end{theorem}
+
+Zelmanov \cite{Zel} proved this for pro-$p$ groups. Wilson \cite{Wil} had reduced the general case to pro-$p$ groups, using the classification of the finite simple groups. In particular, a finitely generated torsion profinite group is finite. Here and below, a profinite group is called \emph{finitely generated} if it has a finite subset that generates a dense subgroup.
+
+In 2015 the following question was asked on MathOverflow \cite{MO}:
+\begin{quote}
+Is there a finitely generated profinite group $G$ with a closed subgroup of infinite index $K\le G$ such that for every $g\in G$ there exists some $n\in\N$ for which $g^n\in K$? Can $G$ be pro-$p$, for some prime number $p$?
+\end{quote}
+We take $n$ to be positive, since $n=0$ would make the condition automatic. We show that the answer to both questions is no.
+
+\begin{maintheorem}\label{main}
+Let $G$ be a finitely generated profinite group and $K$ a closed subgroup of $G$. If for every $g\in G$ there is an $n\ge1$ with $g^n\in K$, then $K$ has finite index in $G$.
+\end{maintheorem}
+
+The proof uses Theorem~\ref{zel}. If $G$ is pro-$p$, it uses Theorem~\ref{zel} only for pro-$p$ groups, so it does not depend on the classification of the finite simple groups. The case $K=1$ of Theorem~\ref{main} already has the full strength of Theorem~\ref{zel}: it says that finitely generated torsion profinite groups are finite, and applied to the closures of finitely generated subgroups this gives back Theorem~\ref{zel}.
+
+\subsection*{Earlier work}
+Guerboussa explained two special cases in 2015 in an answer and comments to the question \cite{Gue}. If $K$ is normal, then $G/K$ is a finitely generated torsion profinite group, and Theorem~\ref{zel} applies. If one $n$ works for all $g$, then the claim follows from the solution of the restricted Burnside problem. For general $K$, Guerboussa showed with the Baire category theorem that there are an $n$ and a coset $tN$ of an open normal subgroup such that $x^n\in K$ for all $x\in tN$. So a quotient of $\gen{t}N$ satisfies a coset identity, and by a theorem of Wilson and Zelmanov \cite{WZ} the Lie algebras associated with it satisfy polynomial identities. Guerboussa could not deduce that this quotient is finite. We use the same first step, but no Lie algebras, and we do not try to prove that this quotient is finite. In December 2026 the user huynd2210 of the site Left to Solve posted a Lean proof of another special case \cite{LTS}: $K$ has finite index if $G$ has a dense finitely generated subgroup that is virtually solvable. That proof does not need Theorem~\ref{zel}. We have not checked it, and we do not use it. We know of no earlier proof of Theorem~\ref{main}.
+
+\subsection*{Outline of the proof}
+When $K$ is not normal, there is no quotient group $G/K$ to which Theorem~\ref{zel} could be applied. We apply it instead to several quotients of open subgroups of $G$, after showing that all their elements have finite order.
+
+The first step is a reduction. Suppose that $K$ has infinite index. We show in Section~\ref{sec:dir} that the property that $KM$ has infinite index passes from the members $M$ of a chain of closed normal subgroups to the closure of their union. So we can divide by a maximal such $M$, and assume from then on that $KM$ is open for every closed normal subgroup $M\ne1$ of $G$.
+
+In such a group, closed subgroups $H$ that are normal in an open normal subgroup behave like regions of a space. Two of them that are normal in the same open normal subgroup $N$ meet trivially if and only if they commute, and $H$ has the same centralizer in $N$ as its intersection with any open normal subgroup of $G$ (Section~\ref{sec:min}). The group $G$ permutes these regions by conjugation. Let $L_N$ be the largest subgroup of $K\cap N$ that is normal in $N$. It is a part of $K$, and its centralizer $W_N$ in $N$ is not trivial. We say here that $g\in G$ acts trivially on a region $H$ if, for every open normal subgroup $N$ of $G$ in which $H$ is normal, the elements of $N$ that commute with $H$ also commute with $\up gH$ and $\up{g^{-1}}H$. We show in Section~\ref{sec:ker} that no element of $G$ except $1$ acts trivially on all the regions.
+
+The Baire category theorem gives a coset $gP$ and an $n$ such that $h^n\in L_P$ for all $h\in gP$. So $h^n$ centralizes $W_P$, and the translates of a region inside $W_P$ under a fixed element of $gP$ repeat after at most $n$ steps. We take a region $1\ne B\subseteq W_P$ and an element $h$ of $gP$ such that $B$ meets $\up hB,\dots,\up{h^{m-1}}B$ trivially, with $m$ as large as possible. If $h$ is multiplied by an element $r$ of $B$, the first $m$ translates do not change, and maximality forces the $m$-th power of $rh$ to bring every smaller region $1\ne C\subseteq B$ back so that it meets $C$ nontrivially. Comparing $rh$ with $h$ shows that $C$ also meets $\up rC$ nontrivially. With the two facts on commuting regions above, it follows that $r$ acts trivially on all regions, not only on those inside $B$. So $B=1$, a contradiction (Section~\ref{sec:end}).
+
+\subsection*{Formalization}
+Theorem~\ref{main} has been proved in Lean~4 with the libraries mathlib and Tau Ceti. Theorem~\ref{zel} is a hypothesis of the formal theorem, and nothing else is assumed beyond the standard axioms of Lean. The formal statements are given in Section~\ref{sec:lean}.
+
+\section{Preliminaries}
+
+All subgroups called closed or open are closed or open in the profinite topology. We write $\up gH=gHg^{-1}$, and $C_N(H)$ for the centralizer of $H$ in $N$. A closed subgroup $K$ of a profinite group $G$ is called \emph{absorbing} if for every $g\in G$ there is an $n\ge1$ with $g^n\in K$. We use the following facts without further mention. If $A$ and $B$ are closed subgroups and $A$ normalizes $B$, then $AB$ is a closed subgroup. Open subgroups have finite index, and closed subgroups of finite index are open. Every neighbourhood of $1$ contains an open normal subgroup. A proper closed subgroup is contained in a maximal subgroup that is open.
+
+\begin{lemma}\label{baire}
+Let $E$ be a closed subgroup of a profinite group $G$, covered by closed subsets $E_1,E_2,\dots$ of $G$.
+\begin{enumerate}
+\item\label{baire1} There are an $n$, an $e\in E$ and an open normal subgroup $Q$ of $G$ with $e(E\cap Q)\subseteq E_n$.
+\item\label{baire2} If all $E_n$ are subgroups, then there are an $n$ and an open normal subgroup $Q$ of $G$ with $E\cap Q\le E_n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the Baire category theorem, some $E_n\cap E$ has an interior point $e$ in $E$, which gives \ref{baire1}. If $E_n$ is a subgroup, it contains $e$, and so $E\cap Q$.
+\end{proof}
+
+Theorem~\ref{zel} is used only through the following property of a profinite group $G$.
+\begin{quote}
+\Fin\quad If $U$ is an open subgroup of $G$ and $N$ a closed normal subgroup of $U$ such that every element of $U$ has a positive power in $N$, then $N$ has finite index in $U$.
+\end{quote}
+
+\begin{lemma}\label{fin}
+Every finitely generated profinite group $G$ has property \Fin. If $G$ has property \Fin, then so do its open subgroups and its quotients by closed normal subgroups.
+\end{lemma}
+\begin{proof}
+Let $G$ be finitely generated, and let $U$ and $N$ be as in \Fin. The open subgroup $U$ is finitely generated, and so is $U/N$. This is a torsion profinite group, so by Theorem~\ref{zel} its dense finitely generated subgroup is finite. A finite subgroup is closed, so $U/N$ is finite. The second statement follows by taking images and preimages.
+\end{proof}
+
+If $G$ is pro-$p$, then so is $U/N$, and Theorem~\ref{zel} is needed only for pro-$p$ groups. Finite generation is not used again after this lemma. We shall prove:
+
+\begin{theorem}\label{general}
+Let $G$ be a profinite group with property \Fin. Then every absorbing closed subgroup of $G$ has finite index.
+\end{theorem}
+
+With Lemma~\ref{fin} this implies Theorem~\ref{main}.
+
+\section{Directed families of normal subgroups}\label{sec:dir}
+
+For a subgroup $R$ of finite index, let $R_G=\bigcap_{x\in G}\up xR$ be its normal core.
+
+\begin{lemma}\label{seq}
+Let $G$ be a profinite group with property \Fin{} and $K$ an absorbing closed subgroup. There are no sequences $F_1,F_2,\dots$ of normal subgroups of $G$ and $R_1,R_2,\dots$ of open maximal subgroups containing $K$ such that, for all $k$, $F_k\not\le R_k$ and $F_k\le(R_l)_G$ for all $l\ne k$.
+\end{lemma}
+\begin{proof}
+Suppose that there are, and let $D=\bigcap_k(R_k)_G$, a closed normal subgroup. We show first that every $g\in G$ has a positive power in $D$.
+
+Let $E$ be the closed subgroup generated by $D$ and all $F_k$. For $n\ge1$ let $E_n$ be the set of all $x\in G$ with $(xg)^n\in R_k$ for all $k$. These sets are closed, and they cover $E$, because every $xg$ has a positive power in $K$. By Lemma~\ref{baire} there are $n$, $e\in E$ and $Q$ with $e(E\cap Q)\subseteq E_n$. The subgroup $DQ$ is open and contains the intersection $D$ of the closed sets $(R_k)_G$. By compactness it contains the intersection of finitely many of them, say of those with $k$ in the finite set $t$. If $k\notin t$, then $F_k\le(R_i)_G$ for all $i\in t$, so $F_k\le DQ$.
+
+Fix $k\notin t$. We claim that $(vg)^n\in R_k$ for all $v\in F_k$. The open subgroup $F_k(R_k)_G$ contains $D$ and all $F_l$, so it contains $E$, and we can write $e=fd$ with $f\in F_k$ and $d\in(R_k)_G$. Also $f^{-1}v\in F_k\le DQ$, so $f^{-1}v=d'q$ with $d'\in D$ and $q\in Q$. Since $D$ and $F_k$ lie in $E$, so does $q$. Hence $(eqg)^n\in R_k$. Modulo $(R_k)_G$ we have $eq\equiv fq\equiv f\,d'q=v$, so $(vg)^n\in R_k$ as claimed.
+
+Now let $x\in G$. Since $R_k$ is maximal and $F_k\not\le R_k$, we have $G=R_kF_k$, and $x=ru$ with $r\in R_k$ and $u\in F_k$. Then $ugu^{-1}=vg$ with $v=u\cdot gu^{-1}g^{-1}\in F_k$, so $ug^nu^{-1}\in R_k$ and $xg^nx^{-1}\in R_k$. This shows that $g^n\in(R_k)_G$ for all $k\notin t$. If $n$ is multiplied by the indices of the finitely many groups $(R_k)_G$ with $k\in t$, we get a positive power of $g$ in $D$.
+
+By \Fin, $D$ has finite index. So only finitely many subgroups of $G$ contain $D$. But the groups $(R_k)_G$ are pairwise different: if $(R_k)_G=(R_l)_G$ with $k\ne l$, then $F_k\le(R_l)_G=(R_k)_G\le R_k$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{directed}
+Let $G$ be a profinite group with property \Fin{} and $K$ an absorbing closed subgroup. Let $(T_i)_{i\in I}$ be a nonempty family of closed normal subgroups of $G$, directed under inclusion, such that $K$ and all $T_i$ together generate a dense subgroup of $G$. Then $KT_i$ has finite index in $G$ for some $i\in I$.
+\end{proposition}
+\begin{proof}
+Suppose that all $KT_i$ have infinite index. We show first:
+\begin{quote}
+$(*)$\quad For $j\in I$ and an open normal subgroup $P$ there are $i,l\in I$ and an open maximal subgroup $R$ with $T_j\le T_i\le T_l$, $KT_i\le R$ and $T_l\cap P\not\le R$.
+\end{quote}
+Among all $i$ with $T_j\le T_i$ choose one for which the index of $T_iP$ is as small as possible. Then $T_l\le T_iP$ whenever $T_i\le T_l$. The closed subgroup $KT_i$ is proper, so it lies in an open maximal subgroup $R$. Suppose that $T_l\cap P\le R$ whenever $T_i\le T_l$. An element $x$ of such a $T_l$ has the form $yp$ with $y\in T_i$ and $p\in P$. Then $p\in T_l\cap P\le R$ and $x\in R$. So $T_l\le R$ for all these $l$. The family is directed, so $R$ contains all $T_a$ with $a\in I$. It also contains $K$, and it is closed, so $R=G$. This contradiction proves $(*)$.
+
+Start with any $j_1\in I$ and $P_1=G$. Given $j_k$ and $P_k$, take $i_k$, $l_k$ and $R_k$ from $(*)$, and put $j_{k+1}=l_k$ and $P_{k+1}=P_k\cap(R_k)_G$. Let $F_k=T_{j_{k+1}}\cap P_k$, which is a normal subgroup not contained in $R_k$. If $l<k$, then $F_k\le P_k\le P_{l+1}\le(R_l)_G$. If $l>k$, then $F_k\le T_{j_{k+1}}\le T_{j_l}\le T_{i_l}\le R_l$, and since $T_{j_{k+1}}$ is normal, $F_k\le(R_l)_G$. This contradicts Lemma~\ref{seq}.
+\end{proof}
+
+We shall apply Proposition~\ref{directed} to open subgroups $S$ of $G$ that contain $K$, with $T_i$ closed and normal in $S$. This is possible by Lemma~\ref{fin}.
+
+\section{Minimal counterexamples}\label{sec:min}
+
+\begin{definition}
+A \emph{minimal pair} $(G,K)$ consists of a profinite group $G$ with property \Fin{} and an absorbing closed subgroup $K$ of infinite index, such that $KM$ has finite index for every closed normal subgroup $M\ne1$ of $G$.
+\end{definition}
+
+\begin{lemma}\label{reduce}
+If Theorem~\ref{general} is false, then there is a minimal pair.
+\end{lemma}
+\begin{proof}
+Let $K$ be an absorbing closed subgroup of infinite index in a group $G$ with property \Fin, and let $\mathcal M$ be the set of all closed normal subgroups $M$ of $G$ for which $KM$ has infinite index. It contains $1$. Let $\mathcal C$ be a nonempty chain in $\mathcal M$ and $M$ the closure of its union. If $S=KM$ had finite index, it would be open, and $K$ and the members of $\mathcal C$ would generate a dense subgroup of $S$. By Proposition~\ref{directed}, applied to $S$, some $KT$ with $T\in\mathcal C$ would have finite index in $S$, and so in $G$. Hence $M\in\mathcal M$. By Zorn's lemma, $\mathcal M$ has a maximal element $M$. Then $(G/M,KM/M)$ is a minimal pair.
+\end{proof}
+
+In the rest of the paper, $(G,K)$ is a minimal pair. We derive a contradiction, which proves Theorem~\ref{general}. The letters $N$, $N'$, $M$, $P$ and $Q$ denote open normal subgroups of $G$, unless we say otherwise. We write $H\cn N$ if $H$ is a closed subgroup of $N$ that is normal in $N$. Then $\up gH\cn N$ for all $g\in G$, $C_N(H)\cn N$, and $H\cap Q\cn N\cap Q$ for all $Q$.
+
+\begin{lemma}\label{abnormal}
+Every abelian closed normal subgroup $A$ of $G$ is trivial.
+\end{lemma}
+\begin{proof}
+Suppose that $A\ne1$. Then $KA$ is open. We show that $K$ has finite index in $KA$, which is a contradiction. For this we may replace $G$ by $KA$, keeping only property \Fin{} and that $K$ is absorbing. The group $K\cap A$ is normalized by $K$ and centralized by $A$, so it is normal, and after dividing by it we may assume that $K\cap A=1$.
+
+Every $a\in A$ has a positive power in $K\cap A=1$. So $A$ is the union of its closed subgroups $\{a\in A:a^n=1\}$, and by Lemma~\ref{baire} there are $e\ge1$ and $Q_1$ with $a^e=1$ for all $a\in A\cap Q_1$.
+
+Let $C=C_K(A)$. It is normalized by $K$ and centralized by $A$, so it is a closed normal subgroup of $G=KA$. We show that every $g\in G$ has a positive power in $C$. Choose $m\ge1$ with $k=g^m\in K$. For $b\in A$ there is an $n\ge1$ with $bk^nb^{-1}\in K$. Then $bk^nb^{-1}k^{-n}$ lies in $K$, and also in $A$ since $A$ is normal, so it is $1$. This shows that $A$ is the union of the closed subgroups $C_A(k^n)$, and by Lemma~\ref{baire} there are $n$ and $Q_2$ such that $k^n$ centralizes $A\cap Q_2$. Let $Q=Q_1\cap Q_2$ and $y=k^{n[G:Q]}$, so that $y\in Q$. For $a\in A$ the commutator $c=yay^{-1}a^{-1}$ lies in $A\cap Q$. So $c$ commutes with $y$, and $c^e=1$. By induction $y^jay^{-j}=c^ja$ for all $j\ge0$, so $y^e$ commutes with $a$. Hence $y^e\in C$, and $y^e$ is a power of $g$.
+
+By \Fin, $C$ has finite index in $G$, and so has $K$.
+\end{proof}
+
+\begin{lemma}\label{finite}
+Let $H\cn N$. If $H$ is finite, then $H=1$. If $H\ne1$, then $H\cap Q\ne1$ for all $Q$.
+\end{lemma}
+\begin{proof}
+Suppose that $H$ is finite and $1\ne f\in H$. Since $N$ acts continuously on $H$ by conjugation, the centralizer of $f$ contains some $Q$. All conjugates of $f$ centralize $Q$, because $Q$ is normal. So the closed normal subgroup $M$ of $G$ generated by $f$ centralizes $Q$. Then $M\cap Q$ is abelian, closed and normal, so it is trivial by Lemma~\ref{abnormal}, and $M$ is finite. As $M\ne1$, the group $KM$ has finite index in $G$. But $K$ has finite index in $KM$, a contradiction. If $H\cap Q=1$, then $H$ is finite, which gives the second statement.
+\end{proof}
+
+\begin{lemma}\label{abelian}
+If $H\cn N$ is abelian, then $H=1$.
+\end{lemma}
+\begin{proof}
+Suppose that $H\ne1$. The conjugate $\up gH$ depends only on the coset $gN$. For a nonempty set $t$ of cosets let $S(t)$ be the intersection of the groups $\up gH$ with $gN\in t$. Since $G/N$ is finite, there is a maximal $t$ with $S(t)\ne1$. Let $B=S(t)$. It is abelian and $B\cn N$.
+
+We claim that $B$ commutes with $\up gB$ for every $g\in G$. If $B\cap\up gB=1$, this holds because both are normal in $N$. Otherwise $S(t\cup gt)=B\cap\up gB\ne1$, so $gt\subseteq t$ by maximality. Then $B=S(t)\le S(gt)=\up gB$, which is abelian. So all conjugates of $B$ commute with each other, and the closed normal subgroup of $G$ generated by $B$ is abelian and nontrivial. This contradicts Lemma~\ref{abnormal}.
+\end{proof}
+
+\begin{lemma}\label{commute}
+Let $H\cn N$ and $J\cn N$. Then $H\cap J=1$ if and only if $H$ and $J$ commute.
+\end{lemma}
+\begin{proof}
+If $H\cap J=1$, then $H$ and $J$ commute, because $[H,J]\le H\cap J$. If they commute, then $H\cap J$ is abelian, so it is trivial by Lemma~\ref{abelian}.
+\end{proof}
+
+\begin{lemma}\label{shrink}
+If $H\cn N$, then $C_N(H\cap Q)=C_N(H)$ for all $Q$.
+\end{lemma}
+\begin{proof}
+Let $J=C_N(H\cap Q)$. Both $H\cap Q$ and $J$ are closed and normal in $N$, so $H\cap Q\cap J=1$ by Lemma~\ref{commute}. By Lemma~\ref{finite}, $H\cap J=1$, and by Lemma~\ref{commute} again, $J$ centralizes $H$. The other inclusion is clear.
+\end{proof}
+
+\section{The part of \texorpdfstring{$K$}{K} that is normal in \texorpdfstring{$N$}{N}}
+
+For every $N$ let
+\[
+L_N=\{g\in N:\ xgx^{-1}\in K\text{ for all }x\in N\},\qquad W_N=C_N(L_N).
+\]
+So $L_N$ is the largest subgroup of $K\cap N$ that is normal in $N$. We have $L_N\cn N$ and $W_N\cn N$. Since $K$ normalizes $N$ and $K$, it normalizes $L_N$ and $W_N$.
+
+\begin{lemma}\label{W}
+\begin{enumerate}
+\item\label{W1} $W_N\ne1$ for all $N$.
+\item\label{W2} If $N'\le N$, then $W_{N'}\le W_N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{W1} Suppose that $W_N=1$. We claim that $E\cap\up gL_N\ne1$ for all $1\ne E\cn N$ and $g\in G$. Otherwise $E$ commutes with $\up gL_N$ by Lemma~\ref{commute}, so $g^{-1}Eg\le C_N(L_N)=1$. We have $N\ne1$, because otherwise $G$ would be finite. Starting with $N$ and intersecting with $\up gL_N$ for representatives $g$ of the finitely many cosets of $N$, we get a subgroup $E\ne1$ that is contained in $\up gL_N$ for these $g$, and then for all $g\in G$. So all conjugates of $E$ lie in $L_N\le K$, and the closed normal subgroup $M\ne1$ of $G$ generated by $E$ lies in $K$. Then $KM=K$ has infinite index, a contradiction.
+
+\ref{W2} Let $c\in W_{N'}$. Since $L_N\cap N'\le L_{N'}$, the element $c$ centralizes $L_N\cap N'$. By Lemma~\ref{shrink} it centralizes $L_N$.
+\end{proof}
+
+\begin{lemma}\label{powers}
+\begin{enumerate}
+\item\label{pow1} Let $S$ be an open subgroup of $G$ and $g\in G$. There are $v\in S$, $N$ and $n\ge1$ with $vg^nv^{-1}\in L_N$.
+\item\label{pow2} There are $g\in G$, $N$ and $n\ge1$ with $(gp)^n\in L_N$ for all $p\in N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first note: if $a,e\in G$ and $(eq)a(eq)^{-1}\in K$ for all $q\in N$, then $ea^re^{-1}\in L_N$ for $r=[G:N]$. Indeed, $a^r\in N$, and for $x\in N$ and $q=e^{-1}xe$ we have $x(ea^re^{-1})x^{-1}=\bigl((eq)a(eq)^{-1}\bigr)^r\in K$.
+
+\ref{pow1} Every $ygy^{-1}$ has a positive power in $K$, so $S$ is covered by the closed sets $\{y:yg^ny^{-1}\in K\}$ with $n\ge1$. By Lemma~\ref{baire} one of them contains $e(S\cap Q)$ for some $e\in S$ and some $Q$. Choose $N\le S\cap Q$ and apply the first remark to $a=g^n$.
+
+\ref{pow2} In the same way, $G\times G$ is covered by the closed sets $\{(x,y):yx^ny^{-1}\in K\}$. So there are $g_0,v\in G$, $n\ge1$ and $N$ with $yx^ny^{-1}\in K$ for all $x\in g_0N$ and $y\in vN$. Let $g=vg_0v^{-1}$ and $p\in N$. Then $gp=v(g_0p')v^{-1}$ with $p'=v^{-1}pv\in N$, and the first remark, with $a=(g_0p')^n$ and $e=v$, gives $(gp)^{nr}\in L_N$.
+\end{proof}
+
+\section{No element acts trivially}\label{sec:ker}
+
+Let $Z$ be the set of all $g\in G$ such that for all $N$ and all $H\cn N$ the group $C_N(H)$ centralizes $\up gH$ and $\up{g^{-1}}H$.
+
+\begin{lemma}
+$Z$ is a closed normal subgroup of $G$.
+\end{lemma}
+\begin{proof}
+Clearly $1\in Z$, and $Z$ is closed under inverses. If $a,b\in Z$ and $H\cn N$, then $\up bH\cn N$, and $C_N(H)\le C_N(\up bH)\le C_N(\up{ab}H)$. The same argument with $a^{-1}$ and $b^{-1}$ shows that $ab\in Z$. For $x\in G$, the condition for $xgx^{-1}$ and $H$ follows from the condition for $g$ and $x^{-1}Hx$ by conjugation with $x$. For fixed $N$, $H$ and $c\in C_N(H)$, the set of all $g$ such that $c$ centralizes $\up gH$ and $\up{g^{-1}}H$ is closed, and $Z$ is the intersection of these sets.
+\end{proof}
+
+\begin{proposition}\label{kernel}
+$Z=1$.
+\end{proposition}
+\begin{proof}
+Suppose that $Z\ne1$. Since $(G,K)$ is minimal, $S=KZ$ is open.
+
+\emph{$S$ normalizes $W_N$ for all $N$.} We know this for $K$. Let $z\in Z$ and $c\in W_N=C_N(L_N)$. By the definition of $Z$, $c$ centralizes $z^{-1}L_Nz$. So $zcz^{-1}$ centralizes $L_N$, and it lies in $N$.
+
+\emph{An open subgroup $S_1$.} Let $T_N=C_S(W_N)$. This is a closed normal subgroup of $S$. By Lemma~\ref{W}, $T_N\le T_{N'}$ if $N'\le N$, so these subgroups form a directed family. Let $U$ be the closure of their union, a closed normal subgroup of $S$. Let $g\in S$. By Lemma~\ref{powers} there are $v\in S$, $N$ and $n\ge1$ with $vg^nv^{-1}\in L_N$. This element centralizes $W_N$, and $v$ normalizes $W_N$, so $g^n$ centralizes $W_N$. Hence $g^n\in T_N\le U$. By \Fin, $U$ has finite index in $S$. So $KU$ is open, and Proposition~\ref{directed}, applied to $KU$, gives an $N$ for which $S_1=KT_N$ has finite index in $KU$. Then $S_1$ is open in $G$. We fix this $N$, choose $N'\le N\cap S_1$ and put $J=W_{N'}$. Then $J\le N'\le S_1\le S$.
+
+\emph{$J\cap K=1$.} Let $x\in J\cap K$ and $y\in N'$. Write $y=kt$ with $k\in K$ and $t\in T_N$. By Lemma~\ref{W}, $x\in W_N$, so $t$ centralizes $x$ and $yxy^{-1}=kxk^{-1}\in K$. Hence $x\in L_{N'}$. But $L_{N'}$ and $J=C_{N'}(L_{N'})$ commute, so they meet trivially by Lemma~\ref{commute}.
+
+\emph{Every $k\in K$ has a positive power that centralizes $J$.} For $b\in J$ there is an $n\ge1$ with $bk^nb^{-1}\in K$. Then $bk^nb^{-1}k^{-n}\in K$, and this element lies in $J$, because $K$ normalizes $J$. So it is $1$. Therefore $J$ is the union of the closed subgroups $C_J(k^n)$, and by Lemma~\ref{baire} there are $n$ and $Q$ such that $k^n$ centralizes $J\cap Q$. The power $k^{n[G:N']}$ lies in $N'$ and centralizes $J\cap Q$. By Lemma~\ref{shrink} it centralizes $J$.
+
+\emph{Conclusion.} Let $C=C_{S_1}(J)$, a closed normal subgroup of $S_1$. Every element of $S_1$ has a positive power in $K$, and so a positive power in $C$. By \Fin, $C$ has finite index in $S_1$. By Lemma~\ref{commute}, $J\cap C=J\cap C_{N'}(J)=1$. So $J$ is finite, and $J=1$ by Lemma~\ref{finite}. This contradicts Lemma~\ref{W}.
+\end{proof}
+
+\section{End of the proof}\label{sec:end}
+
+By Lemma~\ref{powers} there are $g\in G$, $P$ and $n\ge1$ with $h^n\in L_P$ for all $h\in gP$. Let $W=W_P$. Then $h^n$ centralizes $W$ for all $h\in gP$, and $W\ne1$ by Lemma~\ref{W}.
+
+A \emph{test group} is a subgroup $B\ne1$ of $W$ with $B\cn N$ for some $N$. For $m\ge1$, $h\in gP$ and a test group $B$ we call $(h,B)$ \emph{$m$-free} if $B\cap\up{h^i}B=1$ for $1\le i<m$. The pair $(g,W)$ is $1$-free. No pair is $(n+1)$-free, because $\up{h^n}B=B\ne1$. So there is a largest $m$ for which an $m$-free pair exists. We fix this $m$ and an $m$-free pair $(h,B)$. If $B\cn N$, then we may replace $B$ by $B\cap P$ and $N$ by $N\cap P$, since $B\cap P\ne1$ by Lemma~\ref{finite}. So we assume that $B\cn N\le P$.
+
+\begin{lemma}\label{step1}
+Let $r\in B$ and let $C\le B$ be a test group. Then $C\cap\up{rh^m}C\ne1$.
+\end{lemma}
+\begin{proof}
+Since $r\in P$ and $P$ is normal, $rh\in gP$. We show by induction that $\up{(rh)^i}C=\up{h^i}C$ for $0\le i<m$. If this holds for $i-1$, then $\up{(rh)^i}C=\up{rh^i}C$. For $1\le i<m$ the groups $B$ and $\up{h^i}B$ are normal in $N$ and meet trivially, so they commute. Hence $r$ centralizes $\up{h^i}C$, and $\up{(rh)^i}C=\up{h^i}C$. It follows that $(rh,C)$ is $m$-free, and also that $\up{(rh)^m}C=\up{rh^m}C$. By the choice of $m$, the pair $(rh,C)$ is not $(m+1)$-free, so $C\cap\up{(rh)^m}C\ne1$.
+\end{proof}
+
+\begin{lemma}\label{step2}
+Let $r\in B$ and let $C\le B$ be a test group. Then $C\cap\up rC\ne1$.
+\end{lemma}
+\begin{proof}
+Let $a=h^m$ and $E=C\cap\up{a^{-1}}C$. Then $\up aE=C\cap\up aC$, which is not trivial by Lemma~\ref{step1} with $r=1$. So $E$ is a test group contained in $B$. By Lemma~\ref{step1} for $E$, $1\ne E\cap\up{ra}E\le C\cap\up rC$.
+\end{proof}
+
+\begin{lemma}\label{step3}
+$B\le Z$.
+\end{lemma}
+\begin{proof}
+Let $r\in B$, let $H\cn M$ and $Y=C_M(H)$. We show that $Y$ centralizes $\up rH$. Since $r^{-1}\in B$ as well, this proves the lemma. By Lemma~\ref{commute} it is enough to show that $D=\up rH\cap Y$ is trivial. Note that $H\cap Y=1$, also by Lemma~\ref{commute}.
+
+Suppose that $D\cap B\ne1$. This is a test group, because it is closed and normal in $M\cap N$. By Lemma~\ref{step2}, applied to $r^{-1}$, there is an $x\ne1$ in $D\cap B$ with $rxr^{-1}\in D\cap B$. Then $rxr^{-1}\in\up rH$, so $x\in H$. Also $x\in D\le Y$, which contradicts $H\cap Y=1$.
+
+So $D\cap B=1$. The groups $D\cap N$ and $B\cap M$ are closed and normal in $M\cap N$ and meet trivially, so they commute. By Lemma~\ref{shrink}, $D\cap N$ centralizes $B$. Let $x\in D\cap N$. Then $x$ commutes with $r$, and $x\in\up rH$, so $x=r^{-1}xr\in H$. Since $x\in Y$, it follows that $x=1$. So $D\cap N=1$, and $D=1$ by Lemma~\ref{finite}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{general} and~\ref{main}]
+By Lemma~\ref{step3} and Proposition~\ref{kernel}, $B\le Z=1$. But $B\ne1$. So there is no minimal pair, and Theorem~\ref{general} follows from Lemma~\ref{reduce}. Theorem~\ref{main} follows with Lemma~\ref{fin}.
+\end{proof}
+
+\section{The formal statements}\label{sec:lean}
+
+Theorem~\ref{main} reads as follows in Lean. Here \texttt{ProfiniteGrp} is the type of profinite groups in mathlib, and \texttt{IsTopologicallyFinitelyGenerated} is defined in Tau Ceti: some finite subset generates a dense subgroup.
+\begin{quote}\scriptsize\ttfamily
+\noindent theorem finiteIndex\_of\_forall\_exists\_pow\_mem (hZ : ZelmanovTheorem.\{u\})\\
+\hspace*{2em}(G : ProfiniteGrp.\{u\}) (hG : IsTopologicallyFinitelyGenerated G) (K : ClosedSubgroup G)\\
+\hspace*{2em}(hK : $\forall$ g : G, $\exists$ n : $\mathbb N$, 0 < n $\land$ g \textasciicircum{} n $\in$ K) : K.toSubgroup.FiniteIndex
+\end{quote}
+The hypothesis \texttt{ZelmanovTheorem} is Theorem~\ref{zel}:
+\begin{quote}\scriptsize\ttfamily
+\noindent $\forall$ G : ProfiniteGrp.\{u\}, ($\forall$ g : G, IsOfFinOrder g) $\to$ $\forall$ H : Subgroup G, H.FG $\to$ Finite H
+\end{quote}
+There is a second version for pro-$p$ groups $G$, which assumes Theorem~\ref{zel} only for pro-$p$ groups.
+
+The collection Formal Conjectures \cite{FC} of Google DeepMind contains two propositions that express the two questions: such a $G$ exists, and such a pro-$p$ group $G$ exists. They list the properties of a profinite group one by one. The last two theorems of the formal proof have the negations of these propositions as conclusions, and are deduced from the theorems above. The first assumes Theorem~\ref{zel}, and the second assumes it for pro-$p$ groups, for all primes~$p$.
+
+The formal proof follows Sections~2 to~\ref{sec:end}. The numbers $n$ in the applications of Lemma~\ref{baire} are shifted by one there, and the case in Lemma~\ref{abnormal} in which $K$ and $A$ meet trivially is treated first. The following is stated here and is not part of the formal proof: Theorem~\ref{zel}, the converse statement that Theorem~\ref{main} for $K=1$ implies Theorem~\ref{zel}, and all statements about earlier work.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{FC} The Formal Conjectures Authors, \emph{The Formal Conjectures repository}, file \texttt{FormalConjectures/Mathoverflow/196154.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{Gue} Y. Guerboussa, answer and comments to \cite{MO}, 2015, \url{https://mathoverflow.net/a/212011}.
+\bibitem{LTS} huynd2210, notes on problem mo-196154, Left to Solve, 16 December 2026, \url{https://lefttosolve.com/p/mo-196154}.
+\bibitem{MO} Pablo, \emph{Torsion in profinite groups}, MathOverflow question 196154, 2015, \url{https://mathoverflow.net/q/196154}.
+\bibitem{Wil} J. S. Wilson, \emph{On the structure of compact torsion groups}, Monatsh. Math. \textbf{96} (1983), 57--66.
+\bibitem{WZ} J. S. Wilson and E. I. Zelmanov, \emph{Identities for Lie algebras of pro-$p$ groups}, J. Pure Appl. Algebra \textbf{81} (1992), 103--109.
+\bibitem{Zel} E. I. Zelmanov, \emph{On periodic compact groups}, Israel J. Math. \textbf{77} (1992), 83--95.
+\end{thebibliography}
+\end{document}

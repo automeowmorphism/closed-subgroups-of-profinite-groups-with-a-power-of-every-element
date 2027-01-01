@@ -1,0 +1,9 @@
+{
+  "challenge_module": "RelativeBurnsideChallenge",
+  "solution_module": "RelativeBurnside",
+  "theorem_names": [
+    "RelativeBurnside.not_exists_profinite_power_mem_closed_infinite_index",
+    "RelativeBurnside.not_exists_pro_p_power_mem_closed_infinite_index"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
