@@ -1,6 +1,6 @@
 # Closed subgroups of profinite groups that contain a power of every element
 
-[Paper](paper.pdf) · [Lean statements](RelativeBurnsideChallenge.lean) · [Lean proof](RelativeBurnside.lean)
+[Hexagon publication](https://hexagonmath.org/2701.00952) · [Paper](paper.pdf) · [Lean statements](RelativeBurnsideChallenge.lean) · [Lean proof](RelativeBurnside.lean)
 
 > This is an experiment with AI, mostly for learning. AI wrote the statements and proofs.
 
